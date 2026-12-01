@@ -1,0 +1,9 @@
+
+index=main EventCode=4625 earliest=-5m latest=now
+| bin _time span=5m
+| stats count by _time ComputerName
+| where count >= 3
+| eval Threat_Level="High"
+| eval Detection="Possible Brute Force Activity"
+| table _time ComputerName count Threat_Level Detection
+| sort - count
