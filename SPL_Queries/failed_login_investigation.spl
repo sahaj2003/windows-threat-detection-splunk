@@ -1,0 +1,6 @@
+index=main EventCode=4625
+| rex field=_raw "Logon Type:\s+(?<LogonType>\d+)"
+| rex field=_raw "Source Network Address:\s+(?<SourceIP>[^\r\n]+)"
+| rex field=_raw "Caller Process Name:\s+(?<ProcessName>[^\r\n]+)"
+| table _time ComputerName EventCode LogonType SourceIP ProcessName
+| sort - _time
