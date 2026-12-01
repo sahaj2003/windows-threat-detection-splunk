@@ -1,4 +1,0 @@
-
-index=main EventCode IN (4624,4625)
-| eval Login_Status=if(EventCode=4624,"Successful Login","Failed Login")
-| stats count by Login_Status
